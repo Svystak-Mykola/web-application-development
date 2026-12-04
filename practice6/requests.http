@@ -1,0 +1,70 @@
+@baseUrl = http://localhost:3000
+
+GET {{baseUrl}}/auto-parts
+
+###
+
+POST {{baseUrl}}/auto-parts
+Content-Type: application/json
+
+{
+  "title": "  Air filter  ",
+  "price": 650,
+  "oemCode": "AF123456",
+  "condition": "NEW",
+  "carBrand": "  BMW  "
+}
+
+###
+
+POST {{baseUrl}}/auto-parts
+Content-Type: application/json
+
+{
+  "title": "  Air filter  ",
+  "price": -100,
+  "oemCode": "AF123456",
+  "condition": "NEW",
+  "carBrand": "  BMW  "
+}
+
+###
+
+POST {{baseUrl}}/auto-parts
+Content-Type: application/json
+
+{
+  "title": "  Air filter  ",
+  "price": 650,
+  "oemCode": "AF123456",
+  "condition": "NEW",
+  "carBrand": "  BMW  ",
+  "extraField": "test"
+}
+
+###
+
+POST {{baseUrl}}/auto-parts
+Content-Type: application/json
+
+{
+  "title": "  Air filter  ",
+  "price": 650,
+  "oemCode": "123",
+  "condition": "USED",
+  "carBrand": "  BMW  "
+}
+
+###
+
+PATCH {{baseUrl}}/auto-parts/1
+Content-Type: application/json
+
+{
+  "price": 500,
+  "carBrand": "  Toyota  "
+}
+
+###
+
+DELETE {{baseUrl}}/auto-parts/3
