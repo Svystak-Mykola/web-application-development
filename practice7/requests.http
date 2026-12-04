@@ -1,0 +1,50 @@
+@base = http://localhost:3000/auto-parts
+
+###
+# @name createPart
+POST {{base}}
+Content-Type: application/json
+
+{
+  "title": "Brake Disc",
+  "price": 1850,
+  "oemCode": "BD123456",
+  "condition": "NEW",
+  "carBrand": "BMW"
+}
+
+###
+POST {{base}}
+Content-Type: application/json
+
+{
+  "title": "Oil Filter",
+  "price": 420,
+  "oemCode": "OF654321",
+  "condition": "NEW",
+  "carBrand": "Audi"
+}
+
+###
+GET {{base}}
+
+###
+GET {{base}}/{{createPart.response.body.$.id}}
+
+###
+PATCH {{base}}/{{createPart.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "price": 1690,
+  "condition": "REFURBISHED"
+}
+
+###
+GET {{base}}
+
+###
+DELETE {{base}}/{{createPart.response.body.$.id}}
+
+###
+GET {{base}}/{{createPart.response.body.$.id}}
