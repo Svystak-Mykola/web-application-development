@@ -1,0 +1,32 @@
+@base = http://localhost:3000
+
+### Create car model
+# @name model
+POST {{base}}/car-models
+Content-Type: application/json
+
+{"name":"Volkswagen Golf VII"}
+
+### Create auto part
+# @name part
+POST {{base}}/auto-parts
+Content-Type: application/json
+
+{
+  "title": "Гальмівні колодки",
+  "price": 1850,
+  "oemCode": "5Q0698151",
+  "condition": "NEW",
+  "carBrand": "Volkswagen",
+  "carModelId": "{{model.response.body.$.id}}",
+  "specifications": ["Brake system", "Front axle"]
+}
+
+### Find by ID
+GET {{base}}/auto-parts/{{part.response.body.$.id}}
+
+### List
+GET {{base}}/auto-parts
+
+### Filter
+GET {{base}}/auto-parts?specification=Brake%20system
