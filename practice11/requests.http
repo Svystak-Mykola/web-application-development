@@ -1,0 +1,37 @@
+@base = http://localhost:3000
+@token = REPLACE_WITH_ACCESS_TOKEN
+
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{"email":"driver@example.com","password":"DriverTest123!"}
+
+###
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email":"driver@example.com","password":"DriverTest123!"}
+
+###
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+###
+GET {{base}}/auth/me
+
+###
+GET {{base}}/auto-parts
+
+###
+POST {{base}}/car-models
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"name":"Volkswagen Golf VII"}
+
+###
+POST {{base}}/auto-parts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title":"Гальмівні колодки","price":1850,"oemCode":"5Q0698151","condition":"NEW","carBrand":"Volkswagen","carModelId":"REPLACE_WITH_MODEL_UUID","specifications":["Brake system"]}

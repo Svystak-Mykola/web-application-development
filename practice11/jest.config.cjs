@@ -1,0 +1,1 @@
+module.exports = { testEnvironment: 'node', setupFiles: ['reflect-metadata'], roots: ['<rootDir>/src'], testRegex: '.*\\.spec\\.ts$', transform: { '^.+\\.ts$': 'ts-jest' }, collectCoverageFrom: ['src/auto-parts/auto-parts.service.ts', 'src/auto-parts/auto-parts.controller.ts'], coverageDirectory: 'coverage', coverageReporters: ['text', 'lcov'] };

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto Parts — Notifications</title><style>
+*{box-sizing:border-box}body{font:16px system-ui;background:#f1f5f9;color:#17263b;margin:0}main{max-width:850px;margin:24px auto;padding:0 16px}header,section{background:white;border:1px solid #dce3eb;border-radius:12px;padding:18px;margin-bottom:14px}h1,h2{margin:0 0 12px}h2{font-size:18px}input,button{font:inherit;padding:9px;border:1px solid #b8c5d5;border-radius:6px;margin:4px 2px}input{width:min(100%,390px)}button{background:#24578b;color:white;cursor:pointer}ul{padding-left:22px;max-height:180px;overflow:auto;overflow-wrap:anywhere}#status{color:#24578b}li{margin:6px 0}
+</style></head><body><main><header><h1>Auto Parts — Notifications</h1><div id="status">Підключення...</div><button id="ping">Ping</button><button id="toggle">Відключитися</button><ul id="connection"></ul></header><section><h2>Глобальні повідомлення</h2><input id="message" value="Каталог автозапчастин оновлено"><button id="broadcast">Надіслати всім</button><ul id="global"></ul></section><section><h2>Підбір запчастини за VIN</h2><input id="room" value="request_WVWZZZ1KZAW000001"><button id="join">Приєднатися</button><button id="leave">Вийти</button><input id="part" value="Знайдено сумісні гальмівні колодки"><button id="notify">Надіслати в кімнату</button><ul id="roomEvents"></ul></section><section><h2>Server-Sent Events (SSE)</h2><ul id="stream"></ul></section></main><script src="/socket.io/socket.io.js"></script><script>
+const el = id => document.getElementById(id);
+const socket = io({transports:['websocket']});
+function log(id, text) { const li = document.createElement('li'); li.textContent = new Date().toLocaleTimeString() + ' — ' + text; el(id).prepend(li); if(el(id).children.length > 30) el(id).lastElementChild.remove(); }
+socket.on('connect', () => { el('status').textContent = 'Підключено: ' + socket.id; el('toggle').textContent = 'Відключитися'; log('connection','Клієнт підключений'); });
+socket.on('disconnect', () => { el('status').textContent = 'Відключено'; el('toggle').textContent = 'Підключитися'; log('connection','Клієнт відключений'); });
+socket.on('connect_error', e => log('connection',e.message));
+socket.on('exception', e => log('roomEvents',e.message));
+socket.on('pong', d => log('connection','pong: '+d.timestamp));
+socket.on('globalAlert', d => log('global','globalAlert: '+d));
+socket.on('joined', d => log('roomEvents','joined: '+d.roomId));
+socket.on('left', d => log('roomEvents','left: '+d.roomId));
+socket.on('partFound', d => log('roomEvents','partFound: '+d.roomId+' — '+d.message));
+el('ping').onclick = () => socket.emit('ping');
+el('toggle').onclick = () => socket.connected ? socket.disconnect() : socket.connect();
+el('broadcast').onclick = () => socket.emit('broadcastNotification',el('message').value);
+el('join').onclick = () => socket.emit('joinRoom',{roomId:el('room').value.trim()});
+el('leave').onclick = () => socket.emit('leaveRoom',{roomId:el('room').value.trim()});
+el('notify').onclick = () => socket.emit('notifyRoom',{roomId:el('room').value.trim(),message:el('part').value});
+const stream = new EventSource('/notifications/events/stream');
+stream.onmessage = e => {const d=JSON.parse(e.data);log('stream',`#${d.tick} | ${d.status} | Активні підключення: ${d.activeConnections} | ${d.timestamp}`);};
+stream.onerror = () => log('stream','Очікування SSE-з’єднання');
+</script></body></html>
